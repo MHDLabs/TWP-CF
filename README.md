@@ -129,7 +129,7 @@ The following settings are defined in `wrangler.toml`. Store `PROXY_SECRET` with
 | --- | --- | --- |
 | `PROXY_SECRET` | None | Required. 32 lowercase hexadecimal characters, or `dd` followed by 32 lowercase hexadecimal characters. |
 | `SESSION_TTL_SECONDS` | `300` | Bootstrap session lifetime, from 30 to 600 seconds. |
-| `MAX_STREAMS` | `6` | Maximum concurrent streams per session. The allowed configuration range is 1–128; the practical Durable Object TCP socket budget is approximately six concurrent connections. |
+| `MAX_STREAMS` | `6` | Maximum concurrent streams per session. The supported configuration range is 1–6 because a Durable Object has a practical budget of approximately six concurrent TCP sockets. |
 | `DIAGNOSTICS` | `0` | Set to `1` to enable diagnostic logs. |
 
 Do not put `PROXY_SECRET` under `[vars]` or commit it to the repository.
