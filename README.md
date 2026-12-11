@@ -59,6 +59,8 @@ After deployment, the Wizard shows your deployment history in the same browser. 
 
 Live Probe checks whether the Worker host returns an HTTP response. It does not test the complete MTProto connection to Telegram. Resetting the secret also invalidates the previous connection links for that Worker.
 
+The Wizard's `/api/probe` endpoint performs a server-side HTTP GET to the URL supplied in the request body and currently has no destination allowlist. Use Live Probe only for Worker URLs you control; do not treat this endpoint as a general-purpose URL checker.
+
 ## 🛠️ Other Deployment Options
 
 ### 1. Deploy with Cloudflare
@@ -129,7 +131,7 @@ The following settings are defined in `wrangler.toml`. Store `PROXY_SECRET` with
 | --- | --- | --- |
 | `PROXY_SECRET` | None | Required. 32 lowercase hexadecimal characters, or `dd` followed by 32 lowercase hexadecimal characters. |
 | `SESSION_TTL_SECONDS` | `300` | Bootstrap session lifetime, from 30 to 600 seconds. |
-| `MAX_STREAMS` | `6` | Maximum concurrent streams per session. The supported configuration range is 1–6 because a Durable Object has a practical budget of approximately six concurrent TCP sockets. |
+| `MAX_STREAMS` | `6` | Maximum concurrent streams per session. The supported configuration range is 1–6 because a Durable Object has a practical budget of approximately six concurrent TCP sockets. The Wizard currently submits `64` in its deployment metadata, but the Worker clamps it to the supported maximum of `6`; the effective limit is still six. |
 | `DIAGNOSTICS` | `0` | Set to `1` to enable diagnostic logs. |
 
 Do not put `PROXY_SECRET` under `[vars]` or commit it to the repository.
